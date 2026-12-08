@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.Corbino50211.SnowDesktop</id>
+  <name>Snow Desktop</name>
+  <summary>Snow that settles on your windows</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description><p>Desktop snowfall for KDE Plasma 6 on Wayland. Snow settles on windows, falls when they move or close, and scatters under the pointer. Control snowfall from the system tray.</p><p>Adapted from Snowhush by Mykhailo Bezruchko. The KWin integration reads window geometry and pointer position. No network access is requested.</p></description>
+  <launchable type="desktop-id">io.github.Corbino50211.SnowDesktop.desktop</launchable>
+  <url type="homepage">https://github.com/Corbino50211/Snow-Desktop</url>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="0.3.0" date="2026-12-08"/></releases>
+</component>

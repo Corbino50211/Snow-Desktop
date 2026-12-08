@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Snow Desktop
+Comment=Snow that settles on your windows
+Exec=snow-desktop
+Icon=io.github.Corbino50211.SnowDesktop
+Categories=Utility;
+Terminal=false
+StartupNotify=false
+OnlyShowIn=KDE;
