@@ -71,7 +71,7 @@ function timer(fire) {
 }
 
 function own(window) {
-    return window.resourceClass === SERVICE || window.desktopFileName === SERVICE || (APP_PID > 0 && window.pid === APP_PID);
+    return window.resourceClass === "snow-desktop" || window.executableName === "snow-desktop" || window.resourceClass === SERVICE || window.desktopFileName === SERVICE || (APP_PID > 0 && window.pid === APP_PID);
 }
 
 // Windows that are there but never seen, such as the bridge that lets X11 apps share a Wayland screen, neither

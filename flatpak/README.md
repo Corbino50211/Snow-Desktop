@@ -19,7 +19,7 @@ Use **Quit** in the tray to stop and unload its KWin helper. To start at login, 
 ## Permissions and behavior
 This is the native MIT-licensed Snowhush Linux implementation from commit `20261048b09f67d30dd07924ee115ca4d8a6252f`, adapted to the Snow Desktop identity and existing shared physics engine. Original license: `native/LICENSE`.
 
-KWin loads a bundled script from `$XDG_RUNTIME_DIR/snow-desktop/kwin-script.js` while the app runs. The script reports window geometry and pointer position over the app's D-Bus service. The shared runtime directory lets KWin read the script outside the Flatpak sandbox. Layer-shell surfaces are identified by app ID, not sandbox PID. KWin D-Bus permission is powerful and necessary for this integration; this package is not a claim of Flathub approval.
+KWin loads a bundled script from `$XDG_RUNTIME_DIR/snow-desktop/kwin-script.js` while the app runs. The script reports window geometry and pointer position over the app's D-Bus service. The shared runtime directory lets KWin read the script outside the Flatpak sandbox. Layer-shell surfaces are identified by executable identity/app ID, not sandbox PID. KWin D-Bus permission is powerful and necessary for this integration; this package is not a claim of Flathub approval.
 
 Other permissions cover Wayland, GPU rendering, the system tray, screen-lock state and power profiles. No network, whole-home, whole-session-bus, or host-command execution access is requested. Automatic wallpaper tint sampling is disabled in Flatpak to avoid granting host wallpaper-file access. Settings and logs stay under `~/.var/app/io.github.Corbino50211.SnowDesktop/`.
 

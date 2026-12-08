@@ -6,6 +6,8 @@ const body = script.match(/function own\(window\) \{[\s\S]*?\n\}/)[0];
 const sandbox = {SERVICE:'io.github.Corbino50211.SnowDesktop', APP_PID:-1};
 vm.createContext(sandbox); vm.runInContext(body,sandbox);
 assert.equal(sandbox.own({pid:2,resourceClass:sandbox.SERVICE}),true);
+assert.equal(sandbox.own({pid:10002,resourceClass:"snow-desktop"}),true);
+assert.equal(sandbox.own({pid:10002,executableName:"snow-desktop"}),true);
 assert.equal(sandbox.own({pid:2,desktopFileName:sandbox.SERVICE}),true);
 assert.equal(sandbox.own({pid:2,resourceClass:'org.kde.konsole'}),false);
 assert.equal(sandbox.own({pid:-1,resourceClass:'other'}),false);
