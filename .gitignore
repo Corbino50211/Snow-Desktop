@@ -6,3 +6,10 @@ native/**/target/
 native/.build/
 native/build/
 native/dist/
+/vendor/
+/cargo-home/
+/flatpak-build/
+/flatpak-repo/
+/.flatpak-builder/
+*.flatpak
+/flatpak-sources/

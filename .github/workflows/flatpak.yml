@@ -1,0 +1,44 @@
+name: KDE Linux Flatpak
+on:
+  push:
+    branches: [main, 'codex/**']
+    paths: ['native/linux/**', 'native/core/**', 'native/windows/assets/**', 'flatpak/**', '.github/workflows/flatpak.yml']
+  pull_request:
+    paths: ['native/linux/**', 'native/core/**', 'native/windows/assets/**', 'flatpak/**', '.github/workflows/flatpak.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  flatpak:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+      - name: Vendor locked Rust dependencies
+        run: |
+          rustup update stable --no-self-update
+          mkdir -p cargo-home
+          cargo +stable vendor --locked --manifest-path native/linux/Cargo.toml --versioned-dirs vendor > cargo-home/config.toml
+      - name: Stage offline build inputs
+        run: python3 flatpak/prepare-sources.py
+      - name: Check KDE sandbox integration
+        run: node flatpak/test-bridge.cjs
+      - name: Build and install Flatpak
+        run: flatpak-builder --user --install --force-clean --disable-rofiles-fuse --install-deps-from=flathub --repo=flatpak-repo flatpak-build flatpak/io.github.Corbino50211.SnowDesktop.yml
+      - name: Smoke test installed application
+        run: dbus-run-session -- flatpak run --command=snow-desktop io.github.Corbino50211.SnowDesktop --version
+      - name: Export bundle
+        run: |
+          mkdir -p dist
+          flatpak build-bundle --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo flatpak-repo dist/Snow-Desktop-KDE-x86_64.flatpak io.github.Corbino50211.SnowDesktop
+          cp flatpak/README.md dist/INSTALL.md
+          sha256sum dist/*.flatpak > dist/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Snow-Desktop-KDE-Flatpak-x86_64
+          path: dist/*
+          if-no-files-found: error

@@ -1,0 +1,35 @@
+app-id: io.github.Corbino50211.SnowDesktop
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: snow-desktop
+finish-args:
+  - --socket=wayland
+  - --device=dri
+  - --talk-name=org.kde.KWin
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --own-name=org.kde.StatusNotifierItem-*
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --system-talk-name=org.freedesktop.UPower.PowerProfiles
+  - --filesystem=xdg-run/snow-desktop:create
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/snow-desktop/cargo-home
+modules:
+  - name: snow-desktop
+    buildsystem: simple
+    build-commands:
+      - cargo test --offline --locked --manifest-path native/core/Cargo.toml
+      - cargo test --offline --locked --manifest-path native/linux/Cargo.toml
+      - cargo build --offline --locked --release --manifest-path native/linux/Cargo.toml
+      - install -Dm755 native/linux/target/release/snow-desktop /app/bin/snow-desktop
+      - install -Dm644 flatpak/io.github.Corbino50211.SnowDesktop.desktop /app/share/applications/io.github.Corbino50211.SnowDesktop.desktop
+      - install -Dm644 flatpak/io.github.Corbino50211.SnowDesktop.metainfo.xml /app/share/metainfo/io.github.Corbino50211.SnowDesktop.metainfo.xml
+      - install -Dm644 flatpak/io.github.Corbino50211.SnowDesktop.svg /app/share/icons/hicolor/scalable/apps/io.github.Corbino50211.SnowDesktop.svg
+      - install -Dm644 native/LICENSE /app/share/licenses/io.github.Corbino50211.SnowDesktop/LICENSE
+    sources:
+      - type: dir
+        path: ../flatpak-sources
